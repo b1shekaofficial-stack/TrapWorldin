@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Правила сервера — TrapWorld</title>
+<meta name="description" content="Правила Minecraft-сервера TrapWorld: чат, читы, гриф, приват, донат и наказания.">
+<meta name="theme-color" content="#060a14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23070d1a'/%3E%3Cpath d='M12 13h24v7H26v15h-7V20H12z' fill='%233d7bff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <path d="M17 2 31 9.5v15L17 32 3 24.5v-15L17 2Z" fill="#0b1730" stroke="#4f8cff" stroke-width="1.6"/>
+        <path d="M10 11h14v4h-5v9h-4v-9h-5z" fill="#6aa6ff"/>
+      </svg>
+      Trap<span>World</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="index.html#donates">Донаты</a>
+      <a href="check.html">Проверка</a>
+      <a href="rules.html">Правила</a>
+      <a href="https://discord.gg/Y3c3kzD6M" target="_blank" rel="noopener">Поддержка</a>
+    </nav>
+    <a href="index.html#donates" class="btn btn--primary header__cta">Магазин</a>
+  </div>
+</header>
+
+<main class="container">
+
+  <nav class="page__crumbs" aria-label="Хлебные крошки">
+    <a href="index.html">Главная</a> / <span>Правила</span>
+  </nav>
+  <h1 class="page__title">Правила сервера</h1>
+  <p class="page__lead">Правила действуют на всех серверах сети TrapWorld. Заходя на сервер, вы соглашаетесь с ними. Незнание правил не освобождает от наказания.</p>
+
+  <div class="rules">
+    <aside class="rules__toc">
+      <b>Содержание</b>
+      <ol>
+        <li><a href="#general">Общие положения</a></li>
+        <li><a href="#account">Аккаунт и безопасность</a></li>
+        <li><a href="#chat">Чат и общение</a></li>
+        <li><a href="#gameplay">Игровой процесс</a></li>
+        <li><a href="#territory">Территории и приват</a></li>
+        <li><a href="#donate">Донат и магазин</a></li>
+        <li><a href="#punish">Наказания</a></li>
+        <li><a href="#appeal">Апелляции</a></li>
+      </ol>
+      <p style="margin-top:14px;font-size:13px;color:#6f7480"><a href="https://discord.gg/Y3c3kzD6M" target="_blank" rel="noopener" style="color:#e69500;font-weight:600">Задать вопрос в Discord →</a></p>
+    </aside>
+
+    <article>
+      <section class="rule" id="general">
+        <h2 class="rule__title">1. Общие положения</h2>
+        <ul class="rule__list">
+          <li>Правила обязательны для всех игроков, включая обладателей донат-привилегий. Донат не даёт права нарушать правила.</li>
+          <li>Администрация может изменять правила и дополнять их. Актуальная версия всегда опубликована на этой странице.</li>
+          <li>Решение по наказанию принимает модератор или администратор на основании доказательств: скриншот, запись экрана, логи сервера.</li>
+          <li>Запрещено выдавать себя за администрацию, модераторов и владельцев проекта.</li>
+          <li>Запрещено создавать аккаунты для обхода наказания, накрутки статистики и обмана других игроков.</li>
+          <li>Спорные ситуации, не описанные здесь, разбирает администрация. Её решение обязательно к исполнению.</li>
+        </ul>
+      </section>
+
+      <section class="rule" id="account">
+        <h2 class="rule__title">2. Аккаунт и безопасность</h2>
+        <ul class="rule__list">
+          <li>Сервер работает без лицензии. Аккаунт защищает пароль: придумайте его при первом входе командой <b>/reg пароль пароль</b>.</li>
+          <li>Никому не сообщайте пароль. Администрация никогда не спрашивает его в чате и в личных сообщениях.</li>
+          <li>Заходя с нового IP, подтверждайте вход командой <b>/login пароль</b>.</li>
+          <li>Все действия с аккаунта считаются действиями его владельца. Если аккаунт увели из-за переданного пароля, прогресс и покупки не восстанавливаются.</li>
+          <li>Мультиаккаунты разрешены, если они не используются для обхода блокировок, накрутки онлайн-времени и получения наград несколько раз.</li>
+        </ul>
+      </section>
+
+      <section class="rule" id="chat">
+        <h2 class="rule__title">3. Чат и общение</h2>
+        <p class="rule__text">В общем чате, личных сообщениях, табличках, названиях предметов и построек запрещено:</p>
+        <ul class="rule__list">
+          <li>оскорбления игроков, их родных и администрации, унижение по национальному, религиозному или иному признаку;</li>
+          <li>разжигание конфликтов, травля, призывы к агрессии и насилию;</li>
+          <li>обсуждение политики, религии и военных действий;</li>
+          <li>контент 18+, шок-контент и любые ссылки на него;</li>
+          <li>спам, флуд, капс, бессмысленные повторяющиеся сообщения, попрошайничество;</li>
+          <li>реклама других серверов, магазинов, каналов, читов и сторонних сервисов;</li>
+          <li>обман игроков от имени администрации, ложные объявления о раздачах и вайпах;</li>
+          <li>попытки обойти фильтр чата и блокировки заменой символов.</li>
+        </ul>
+      </section>
+
+      <section class="rule" id="gameplay">
+        <h2 class="rule__title">4. Игровой процесс</h2>
+        <p class="rule__text"><b>Разрешено:</b> гриф, воровство, обман в сделках, ловушки, PvP, засады, войны кланов. Это часть выживания — обижаться на это не нужно.</p>
+        <p class="rule__text"><b>Запрещено:</b></p>
+        <ul class="rule__list">
+          <li>читы и любые модификации, дающие преимущество: KillAura, X-Ray, Fly, FreeCam, Reach, анти-нокбек, авто-тотем;</li>
+          <li>автокликеры, макросы и скрипты, играющие за вас: авто-рыбалка, авто-ферма, авто-удар;</li>
+          <li>использование багов сервера, дюп предметов, откат прогресса, выход из зоны PvP через перезаход;</li>
+          <li>AFK-фарм и механизмы, работающие без участия игрока;</li>
+          <li>лаг-машины, перегрузка сервера, спам сущностями и редстоуном;</li>
+          <li>PvP и ловушки на территории спавна и в хабе;</li>
+          <li>застройка спавна, перекрытие проходов и порталов, порча общественных объектов;</li>
+          <li>постройки с нацистской символикой, оскорбительными и непристойными изображениями.</li>
+        </ul>
+        <p class="rule__note">X-Ray запрещён в любом виде, включая ресурспаки с прозрачными блоками. Проверка может быть проведена по записи экрана или по логам.</p>
+      </section>
+
+      <section class="rule" id="territory">
+        <h2 class="rule__title">5. Территории и приват</h2>
+        <ul class="rule__list">
+          <li>Приват создаётся командой <b>/rg</b> и защищает постройки от чужих игроков. Заходить в чужой приват без разрешения нельзя.</li>
+          <li>Запрещено ставить приват вплотную к чужому так, чтобы перекрыть вход или выход.</li>
+          <li>Запрещено застраивать общественные дороги, порталы, точки спавна и подходы к ним.</li>
+          <li>Брошенные постройки вне привата могут быть разгрифованы другими игроками — это нормально.</li>
+          <li>Чинить чужие постройки без просьбы владельца не нужно: это тоже вмешательство в чужую игру.</li>
+        </ul>
+      </section>
+
+      <section class="rule" id="donate">
+        <h2 class="rule__title">6. Донат и магазин</h2>
+        <ul class="rule__list">
+          <li>Покупка — добровольный взнос на развитие проекта. Товар выдаётся на указанный ник в течение нескольких минут после оплаты.</li>
+          <li>Возврат средств возможен, если товар не выдан. Порядок описан в <a href="offer.html" target="_blank">договоре оферты</a>.</li>
+          <li>Продажа донат-предметов, привилегий и аккаунтов за реальные деньги запрещена. Обмен внутри игры разрешён.</li>
+          <li>Чарджбэк и отмена платежа после выдачи товара приводят к блокировке аккаунта до погашения задолженности.</li>
+          <li>Привилегия не снимается при вайпе мира: она привязана к аккаунту, а не к постройкам.</li>
+          <li>Донат не защищает от наказаний за нарушение правил.</li>
+        </ul>
+      </section>
+
+      <section class="rule" id="punish">
+        <h2 class="rule__title">7. Наказания</h2>
+        <div style="overflow-x:auto">
+          <table class="rule__table">
+            <thead>
+              <tr><th>Нарушение</th><th>Первое нарушение</th><th>Повторное</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1.1 Читы</td><td>бан 30 дней (признался — 25 дней)</td><td>—</td></tr>
+              <tr><td>1.2 Отказ от проверки</td><td>бан 14 дней</td><td>—</td></tr>
+              <tr><td>1.3 Обход бана</td><td>бан по IP 30 дней</td><td>—</td></tr>
+              <tr><td>2. Багоюз, дюп, откат прогресса</td><td>бан 7 дней</td><td>—</td></tr>
+              <tr><td>3. Оскорбления в чате</td><td>варн</td><td>мут 1 час</td></tr>
+              <tr><td>4. Спам, флуд, капс</td><td>варн, мут 30 минут</td><td>—</td></tr>
+              <tr><td>5. Реклама других проектов</td><td>бан 5 дней</td><td>бан навсегда</td></tr>
+              <tr><td>6. Политика, религия, 18+</td><td>мут 3 часа</td><td>—</td></tr>
+              <tr><td>7. Лаг-машина, нагрузка сервера</td><td>бан 7 дней</td><td>бан 30 дней</td></tr>
+              <tr><td>8. Скам, продажа на площадках за реальные деньги</td><td>бан навсегда</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="rule__note">Модератор может выбрать наказание мягче или строже, если есть смягчающие или отягчающие обстоятельства. Окончательное решение — за администрацией.</p>
+      </section>
+
+      <section class="rule" id="appeal">
+        <h2 class="rule__title">8. Апелляции</h2>
+        <ul class="rule__list">
+          <li>Считаете наказание несправедливым — напишите в Discord в канал <b>#жалобы</b> в течение 7 дней с момента блокировки.</li>
+          <li>В обращении укажите ник, дату и время блокировки, причину из сообщения и приложите доказательства.</li>
+          <li>Оскорбления в обращении и повторные жалобы без новых фактов рассматриваться не будут.</li>
+          <li>Решение по апелляции окончательное. Исключение — вопросы оплаты и возврата средств.</li>
+        </ul>
+        <div class="rule__cta">
+          <div>
+            <div class="rule__cta-title">Остались вопросы?</div>
+            <div class="rule__cta-text">Поддержка отвечает в Discord — там же публикуем новости и техработы.</div>
+          </div>
+          <a class="rule__button" href="https://discord.gg/Y3c3kzD6M" target="_blank" rel="noopener">Открыть Discord</a>
+        </div>
+      </section>
+
+      <p class="nda-link">Документ о неразглашении: <a href="nda.html" target="_blank" rel="noopener">Перейти</a></p>
+    </article>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a href="index.html" class="logo" style="margin-bottom:10px">
+          <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true">
+            <path d="M17 2 31 9.5v15L17 32 3 24.5v-15L17 2Z" fill="#0b1730" stroke="#4f8cff" stroke-width="1.6"/>
+            <path d="M10 11h14v4h-5v9h-4v-9h-5z" fill="#6aa6ff"/>
+          </svg>
+          Trap<span>World</span>
+        </a>
+        <p style="color:#8d9ab9;margin:8px 0 0">Сервер: <b style="color:#e8eeff">mc.trapworld.pw</b></p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="index.html#donates">Донаты</a></li>
+          <li><a href="check.html">Проверка</a></li>
+          <li><a href="rules.html">Правила</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Документы</h4>
+        <ul>
+          <li><a href="offer.html">Публичная оферта</a></li>
+          <li><a href="privacy.html">Политика конфиденциальности</a></li>
+          <li><a href="rules.html">Правила сервера</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Связь</h4>
+        <ul>
+          <li><a href="https://discord.gg/Y3c3kzD6M" target="_blank" rel="noopener">Discord</a></li>
+          <li><a href="https://t.me/Azbu4ka" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href="mailto:skiletiks.offic@gmail.com">skiletiks.offic@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© TrapWorld, 2026. Все права защищены.</span>
+      <span>Оплата — через защищённую страницу RollyPay.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

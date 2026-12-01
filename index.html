@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrapWorld — Minecraft сервер</title>
+<meta name="description" content="TrapWorld — Minecraft-сервер в чёрно-синей эстетике: выживание, ивенты и привилегии. Заходи на mc.trapworld.pw.">
+<meta name="theme-color" content="#060a14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23070d1a'/%3E%3Cpath d='M12 13h24v7H26v15h-7V20H12z' fill='%233d7bff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <path d="M17 2 31 9.5v15L17 32 3 24.5v-15L17 2Z" fill="#0b1730" stroke="#4f8cff" stroke-width="1.6"/>
+        <path d="M10 11h14v4h-5v9h-4v-9h-5z" fill="#6aa6ff"/>
+      </svg>
+      Trap<span>World</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="index.html" class="active">Главная</a>
+      <a href="#donates">Донаты</a>
+      <a href="check.html">Проверка</a>
+      <a href="rules.html">Правила</a>
+      <a href="ny.html">🎄 Новый год</a>
+      <a href="https://discord.gg/Y3c3kzD6M" target="_blank" rel="noopener">Поддержка</a>
+    </nav>
+    <a href="#donates" class="btn btn--primary header__cta">Магазин</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="container">
+      <div class="hero__inner">
+        <span class="badge">Версия 1.21 — 26.2</span>
+        <h1>TrapWorld — <em>новая эра</em> Minecraft</h1>
+        <p>Огромный мир, ивенты, честное выживание и привилегии, которые действительно дают преимущество. Заходи и строй свою историю.</p>
+        <div class="hero__actions">
+          <div class="ipbox">
+            <code>mc.trapworld.pw</code>
+            <button class="btn btn--ghost" type="button" id="copyIp">Копировать</button>
+          </div>
+          <a class="btn btn--primary" href="#donates">Смотреть донаты</a>
+        </div>
+        <div class="online">
+          <span class="dot" id="onlineDot"></span>
+          <span id="onlineText">Проверяем статус сервера…</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="donates">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <h2>Магазин</h2>
+          <p class="section__sub">Выдача автоматическая после оплаты. Оплата — через защищённую страницу RollyPay.</p>
+        </div>
+      </div>
+
+      <div class="tabbar" id="tabbar" role="tablist" aria-label="Разделы магазина">
+        <button class="tabbar__btn is-active" type="button" role="tab" data-tab="privileges" aria-selected="true">Привилегии</button>
+        <button class="tabbar__btn" type="button" role="tab" data-tab="cases" aria-selected="false">Кейсы</button>
+        <button class="tabbar__btn" type="button" role="tab" data-tab="currency" aria-selected="false">Трапики</button>
+        <button class="tabbar__btn" type="button" role="tab" data-tab="other" aria-selected="false">Другое</button>
+      </div>
+
+      <div class="tab-panel" data-panel="privileges">
+        <div class="donates" id="ranks"></div>
+      </div>
+
+      <div class="tab-panel" data-panel="cases" hidden>
+        <div class="donates" id="cases-list"></div>
+      </div>
+
+      <div class="tab-panel" data-panel="currency" hidden>
+        <div class="currency-card">
+          <div class="currency-card__head">
+            <div>
+              <div class="currency-card__title">Пополнение трапиков</div>
+              <div class="currency-card__hint" id="curRate">1 ₽ = 2 Ⓣ</div>
+            </div>
+            <span class="currency-card__badge">выгодно</span>
+          </div>
+
+          <div class="currency-card__grid">
+            <div class="currency-card__numbers">
+              <div class="currency-card__label">Вы платите</div>
+              <div class="currency-card__value" id="curRub">100 ₽</div>
+              <div class="currency-card__label">Вы получаете</div>
+              <div class="currency-card__value currency-card__value--accent" id="curQty">200 Ⓣ</div>
+            </div>
+
+            <div class="currency-card__controls">
+              <input class="slider" id="curSlider" type="range" min="10" max="5000" step="10" value="100" aria-label="Сумма пополнения в рублях">
+              <div class="slider__scale"><span>10 ₽</span><span>5 000 ₽</span></div>
+              <div class="chips">
+                <button class="chip" type="button" data-pay="100">100 ₽</button>
+                <button class="chip" type="button" data-pay="250">250 ₽</button>
+                <button class="chip" type="button" data-pay="500">500 ₽</button>
+                <button class="chip" type="button" data-pay="1000">1 000 ₽</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn--primary currency-card__buy" id="curBuy" type="button">Купить трапики</button>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="other" hidden>
+        <div class="donates donates--two" id="items-list"></div>
+        <p class="tab-panel__note">Разбан и размут выдаются на ник, указанный при оплате. Если услуга не пришла — напишите в Discord.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <h2>Почему TrapWorld</h2>
+      </div>
+      <div class="features">
+        <div class="feature"><b>Стабильный онлайн</b><span>Сервер держит TPS и не лагает даже на ивентах.</span></div>
+        <div class="feature"><b>Честная игра</b><span>Античит, модерация и прозрачные правила для всех.</span></div>
+        <div class="feature"><b>Ивенты каждую неделю</b><span>Квесты, PvP-турниры и награды за активность.</span></div>
+        <div class="feature"><b>Быстрая поддержка</b><span>Discord-тикеты и ответ администрации в течение дня.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <h2>Частые вопросы</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Как зайти на сервер?</summary>
+          <p>Запусти Minecraft 1.21–26.2, добавь сервер с адресом <b>mc.trapworld.pw</b> и подключайся. Пароль задаётся при первом входе командой <b>/reg пароль пароль</b>.</p>
+        </details>
+        <details>
+          <summary>Как быстро выдаётся привилегия?</summary>
+          <p>Обычно в течение нескольких минут после оплаты. Если привилегия не пришла — напиши в Discord с чеком об оплате.</p>
+        </details>
+        <details>
+          <summary>Можно ли вернуть деньги?</summary>
+          <p>Возврат возможен, если товар не был выдан. Подробности — в публичной оферте и правилах сервера.</p>
+        </details>
+        <details>
+          <summary>Что делать, если я не могу оплатить?</summary>
+          <p>Напиши в Discord — подскажем альтернативный способ оплаты и поможем вручную.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a href="index.html" class="logo" style="margin-bottom:10px">
+          <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true">
+            <path d="M17 2 31 9.5v15L17 32 3 24.5v-15L17 2Z" fill="#0b1730" stroke="#4f8cff" stroke-width="1.6"/>
+            <path d="M10 11h14v4h-5v9h-4v-9h-5z" fill="#6aa6ff"/>
+          </svg>
+          Trap<span>World</span>
+        </a>
+        <p style="color:#8d9ab9;margin:8px 0 0">Сервер: <b style="color:#e8eeff">mc.trapworld.pw</b></p>
+      </div>
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="#donates">Донаты</a></li>
+          <li><a href="check.html">Проверка</a></li>
+          <li><a href="rules.html">Правила</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Документы</h4>
+        <ul>
+          <li><a href="offer.html">Публичная оферта</a></li>
+          <li><a href="privacy.html">Политика конфиденциальности</a></li>
+          <li><a href="rules.html">Правила сервера</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Связь</h4>
+        <ul>
+          <li><a href="https://discord.gg/Y3c3kzD6M" target="_blank" rel="noopener">Discord</a></li>
+          <li><a href="https://t.me/Azbu4ka" target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href="mailto:skiletiks.offic@gmail.com">skiletiks.offic@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© TrapWorld, 2026. Все права защищены.</span>
+      <span>Оплата — через защищённую страницу RollyPay.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <div class="modal__row" id="modalActions"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

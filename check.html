@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка — TrapWorld</title>
+<meta name="description" content="Проверка игрока на читы: инструкция по AnyDesk, программы для проверки и записи детектов.">
+<meta name="theme-color" content="#060a14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23070d1a'/%3E%3Cpath d='M12 13h24v7H26v15h-7V20H12z' fill='%233d7bff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <path d="M17 2 31 9.5v15L17 32 3 24.5v-15L17 2Z" fill="#0b1730" stroke="#4f8cff" stroke-width="1.6"/>
+        <path d="M10 11h14v4h-5v9h-4v-9h-5z" fill="#6aa6ff"/>
+      </svg>
+      Trap<span>World</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="index.html#donates">Донаты</a>
+      <a href="check.html" class="active">Проверка</a>
+      <a href="rules.html">Правила</a>
+      <a href="https://discord.gg/Y3c3kzD6M" target="_blank" rel="noopener">Поддержка</a>
+    </nav>
+    <a href="index.html#donates" class="btn btn--primary header__cta">Магазин</a>
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="container">
+      <div class="section__head">
+        <div>
+          <h2>Проверка</h2>
+          <p class="section__sub">Инструкция для проверки ПК и записи детектов, которые используют модераторы.</p>
+        </div>
+      </div>
+
+      <div class="tabs" id="mainTabs">
+        <button class="tab is-active" type="button" data-tab="apps">Приложения</button>
+        <button class="tab" type="button" data-tab="records">Записи</button>
+      </div>
+
+      <div class="tabpane is-active" id="pane-apps">
+        <div class="note note--danger">
+          Важно: перед началом проверки прочитайте это — если администратор при проверке заходит в Командную строку или же открывает PowerShell — немедленно выключайте AnyDesk и пишите жалобу на форум!
+        </div>
+
+        <ol class="steps">
+          <li>Переходите по этой ссылке на официальный сайт AnyDesk — <a href="https://anydesk.com/ru" target="_blank" rel="noopener">https://anydesk.com/ru</a></li>
+          <li>Слева по центру экрана будет кнопка «Скачать» — нажимаете на неё и ждёте когда установится программа, после чего открываете её</li>
+          <li>По центру вы увидите «Это рабочее место и 9-10 чисел», нажимаете на эти числа и они автоматический копируются в буфер обмена</li>
+          <li>Заходите в майнкрафт и кидаете ваш код модератору в чат CTRL+V</li>
+          <li>После чего у вас должно открыться окошко программы, где вы должны в разрешениях выключить всё, кроме мышки и клавиатуры, как показано ниже на рисунке. После чего нажимаете на кнопку принять с замочком. Далее начинается проверка и не трогаете мышку и клавиатуру, дабы не мешать модератору проверять.</li>
+        </ol>
+
+        <h3 class="subtitle">Ссылки на программы для проверки</h3>
+        <p class="muted">Эти программы необходимы для проверки вашего ПК на читы, а также ссылки для их скачивания.</p>
+
+        <div class="links">
+          <a class="link-row" href="https://privazer.com/en/download-shellbag-analyzer-shellbag-cleaner.php" target="_blank" rel="noopener">
+            <span class="link-row__n">1</span><span class="link-row__t">Shellbag Analyzer &amp; Cleaner</span><span class="link-row__u">privazer.com</span>
+          </a>
+          <a class="link-row" href="https://www.voidtools.com/" target="_blank" rel="noopener">
+            <span class="link-row__n">2</span><span class="link-row__t">Everything</span><span class="link-row__u">voidtools.com</span>
+          </a>
+          <a class="link-row" href="https://systeminformer.com/" target="_blank" rel="noopener">
+            <span class="link-row__n">3</span><span class="link-row__t">SystemInformer</span><span class="link-row__u">systeminformer.com</span>
+          </a>
+          <a class="link-row" href="https://www.softportal.com/software-15588-regscanner.html" target="_blank" rel="noopener">
+            <span class="link-row__n">4</span><span class="link-row__t">RegScanner</span><span class="link-row__u">softportal.com</span>
+          </a>
+          <a class="link-row" href="https://www.softportal.com/get-35481-recentfilesview.html" target="_blank" rel="noopener">
+            <span class="link-row__n">5</span><span class="link-row__t">RecentFilesView</span><span class="link-row__u">softportal.com</span>
+          </a>
+          <a class="link-row" href="https://github.com/ponei/JournalTrace/releases/tag/1.0" target="_blank" rel="noopener">
+            <span class="link-row__n">6</span><span class="link-row__t">JournalTrace</span><span class="link-row__u">github.com/ponei</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="tabpane" id="pane-records">
+        <div class="tabs tabs--sm" id="recordTabs">
+          <button class="tab is-active" type="button" data-tab="rec-everything">Everything</button>
+          <button class="tab" type="button" data-tab="rec-bat">bat size</button>
+          <button class="tab" type="button" data-tab="rec-reg">RegScanner</button>
+          <button class="tab" type="button" data-tab="rec-sys">SystemInformer</button>
+        </div>
+
+        <div class="tabpane is-active" id="pane-rec-everything">
+          <div class="rec__head">
+            <b>Everything</b>
+            <a class="btn btn--ghost btn--sm" href="check/everything.txt" target="_blank" rel="noopener">Открыть запись</a>
+          </div>
+          <pre class="log">kami | Impact | Hurst | inertia | LiquidBounce | NeverHook | Zamorozka | Minced | Wexside | Expensive | Wild | Fluger | keazclient | xray | x-ray | meteor | Nursultan | Avalone | Akrien | celestial | celestial | deadcode | nova-dev | BebraWare | RynWare | Neverware | Aristoils | FreeCam | Baritone | MeteorClient | BleachHack | Matrix | pivoclient | cabaletta | GishCode | Eternity | RichPremium | R3D | boberware | nurik | .celka | celka | .akr | .wex | .nur | Ponos | EmortalityClient | Dreampool | Autoattack | Jessica | InvMove | TopkaAutoBuy | ElytraSwap | ArmorHotSwap | GoProne | autofish | Element3D | BabkaLogs | NewCode | VenusWare | Catlavan | InventoryProfilesNext | Arbuz | VenusFree | newlauncher | flaucher | newcode | ncode | autoclickly | DeltaLoader | Delta | Wenose | Monoton | Vredux | ShineClient | DarkSide | Haruka | Excellent | Venus</pre>
+        </div>
+
+        <div class="tabpane" id="pane-rec-bat">
+          <div class="rec__head">
+            <b>bat size</b>
+            <a class="btn btn--ghost btn--sm" href="check/bat.txt" target="_blank" rel="noopener">Открыть запись</a>
+          </div>
+          <pre class="log">bat size:14kb</pre>
+        </div>
+
+        <div class="tabpane" id="pane-rec-reg">
+          <div class="rec__head">
+            <b>RegScanner</b>
+            <a class="btn btn--ghost btn--sm" href="check/regscanner.txt" target="_blank" rel="noopener">Открыть запись</a>
+          </div>
+          <pre class="log">Celestial, Nursultan, Expensive, nova-dev, Akrien, WexSide, DeadCode, Wild, Avalon, Troxill, celestial, DreamPool, Excellent, inegay, Wissend, Elysium, Aurora, Verist, NewCode, VenusWare, Catlavan, DeltaLoader, Delta, Wenose, Monoton, DarkSide
+
+HKLM\SOFTWARE\Microsoft\FuzzyDS\
+HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\</pre>
+        </div>
+
+        <div class="tabpane" id="pane-rec-sys">
+          <div class="rec__head">
+            <b>SystemInformer</b>
+            <a class="btn btn--ghost btn--sm" href="check/systeminformer.txt" target="_blank" rel="noopener">Открыть запись</a>
+          </div>
+          <pre class="log">***Детекты под моды***
+
+bushroot
+Derick1337
+SQUAD
+neathitbox
+onupdate
+tickupdate
+guiSlider;1Y
+Hitbox [SIZE
+chofa box
+6lowesp
+zh.cn.json
+aeshb
+dev.sxumrxy.topkahitboxes.helpers.render.6lowFilter6lowRender
+CREATED_BY_MYAKUID
+7/S78
+paster idl naxuy
+llmax ali naxu
+jojmod/dupe.class
+com/modid/#H/qui
+[ ] ^^AZAXAYAZA[
+6m8rC1s
+zuocder
+..destruct
+
+***Детекты под приватные читы***
+
+Ogetenv
+triggerbot
+fvjocixprfAyC\Fmb
+A_A^A|A|AZAXAYA|_^zY[X
+stubbom_website
+XAX[XAXA[XAZAX</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__bottom">
+      <span>© TrapWorld, 2026. Все права защищены.</span>
+      <span>Проверка проводится только модерацией сервера.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.tabs').forEach(function (group) {
+  group.addEventListener('click', function (e) {
+    var btn = e.target.closest('.tab');
+    if (!btn) return;
+    group.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('is-active', t === btn); });
+    var pane = btn.getAttribute('data-tab');
+    var container = group.parentElement;
+    container.querySelectorAll(':scope > .tabpane').forEach(function (p) {
+      p.classList.toggle('is-active', p.id === 'pane-' + pane);
+    });
+  });
+});
+</script>
+
+</body>
+</html>

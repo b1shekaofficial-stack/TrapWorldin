@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодний ивент — TrapWorld</title>
+<meta name="description" content="Новогодний ивент TrapWorld: выбери одну из трёх карточек и получи приз.">
+<style>
+:root{
+  --bg:#08060d;--panel:#140d22;--panel2:#1b1230;--line:#2f2049;
+  --accent:#a855f7;--accent2:#7c3aed;--gold:#f5c542;--text:#ece9f6;--muted:#9a90b0;
+  --grad:linear-gradient(135deg,#7c3aed,#a855f7 55%,#d8b4fe);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:
+  radial-gradient(1200px 600px at 15% -10%,rgba(124,58,237,.22),transparent 60%),
+  radial-gradient(900px 500px at 85% 0%,rgba(168,85,247,.14),transparent 55%),var(--bg);
+  color:var(--text);font:15px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:hidden}
+a{color:#c9a9ff}
+/* ---------- снежинки ---------- */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.flake{position:absolute;top:-10vh;color:#fff;opacity:.75;user-select:none;animation:fall linear infinite}
+.flake.small{font-size:10px;opacity:.5}
+.flake.big{font-size:22px;opacity:.85;text-shadow:0 0 8px rgba(216,180,254,.8)}
+@keyframes fall{
+  0%{transform:translate3d(0,-10vh,0) rotate(0deg)}
+  100%{transform:translate3d(var(--drift,20px),110vh,0) rotate(360deg)}
+}
+/* ---------- шапка ---------- */
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:18px 24px;border-bottom:1px solid rgba(168,85,247,.18);
+  background:rgba(10,6,16,.7);backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:14px}
+.brand b{font-size:15px;letter-spacing:.4px}
+.nav{display:flex;gap:16px;font-size:13.5px}
+.nav a{color:#b7adc9;text-decoration:none}
+.nav a:hover{color:#fff}
+/* ---------- контент ---------- */
+.wrap{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:36px 20px 80px;text-align:center}
+h1{margin:0 0 8px;font-size:clamp(26px,4vw,40px);letter-spacing:.5px;
+  background:linear-gradient(120deg,#fff,#e9d5ff 40%,#f5c542);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:15px;margin:0 auto 8px;max-width:640px}
+.timer{display:inline-flex;gap:10px;margin:18px 0 28px;flex-wrap:wrap;justify-content:center}
+.tbox{min-width:74px;padding:10px 12px;background:rgba(27,18,48,.8);border:1px solid var(--line);border-radius:12px}
+.tbox .n{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.tbox .l{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.hint{font-size:13px;color:#8f83a6;margin-top:6px}
+/* ---------- карточки ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin:26px 0 10px;perspective:1200px}
+.card{position:relative;height:330px;border-radius:18px;cursor:pointer;transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.2,.75,.25,1),box-shadow .3s;background:transparent;border:none;padding:0}
+.card:hover:not(.locked){transform:translateY(-6px)}
+.card.opened,.card.revealed{transform:rotateY(180deg)}
+.card.locked{cursor:not-allowed;filter:saturate(.4) brightness(.75)}
+.face{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;
+  border:1px solid #3a2960;overflow:hidden}
+.face.back{background:linear-gradient(160deg,#22143b,#140c25 60%,#1c1130);border-color:#4a2f78;
+  box-shadow:inset 0 0 60px rgba(168,85,247,.18),0 18px 40px rgba(0,0,0,.45)}
+.face.back::after{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(45deg,rgba(168,85,247,.08) 0 8px,transparent 8px 16px);opacity:.6}
+.face .num{position:absolute;top:12px;left:14px;font-size:11px;letter-spacing:2px;color:#8f7eb5}
+.face .gift{font-size:64px;filter:drop-shadow(0 8px 18px rgba(168,85,247,.55));animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.face .ttl{font-size:15px;font-weight:600;color:#e7dcff}
+.face .sub{font-size:12px;color:#9c8fbb}
+.face.front{transform:rotateY(180deg);background:linear-gradient(160deg,#2b1a4d,#170f28);border-color:#5b3aa0}
+.face.front .prize{font-size:34px}
+.face.front .pname{font-size:17px;font-weight:700;color:#fff}
+.face.front .pdesc{font-size:12.5px;color:#c3b3e0;max-width:90%}
+.face.front .rare{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;padding:2px 8px;border-radius:20px}
+.rare.common{background:rgba(148,163,184,.16);color:#cbd5e1}
+.rare.rare{background:rgba(168,85,247,.2);color:#e9d5ff}
+.rare.legend{background:rgba(245,197,66,.18);color:#f5c542}
+/* вспышка при раскрытии */
+.spark{position:absolute;inset:-40%;background:radial-gradient(circle,rgba(255,255,255,.85),transparent 60%);
+  opacity:0;pointer-events:none}
+.card.reveal .spark{animation:flash .8s ease-out}
+@keyframes flash{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(1.4)}}
+/* ---------- форма ---------- */
+.panel{max-width:520px;margin:26px auto 0;background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid var(--line);border-radius:16px;padding:22px;text-align:left;display:none}
+.panel.on{display:block;animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel h3{margin:0 0 4px;font-size:16px}
+.panel p{margin:0 0 14px;font-size:13px;color:var(--muted)}
+label{display:block;font-size:12px;color:#9a8fb2;margin:0 0 6px}
+input[type=text]{width:100%;padding:11px 13px;border-radius:11px;border:1px solid var(--line);
+  background:#0f0a1a;color:var(--text);font-size:14px;outline:none;transition:.15s}
+input[type=text]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(168,85,247,.18)}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;margin-top:14px;padding:12px 16px;border-radius:11px;background:var(--grad);
+  color:#fff;font-weight:700;font-size:14px;text-align:center;transition:.15s}
+.btn:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.msg{margin-top:12px;font-size:13.5px;border-radius:10px;padding:11px 13px;display:none}
+.msg.on{display:block}
+.msg.ok{background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.35);color:#a9f3c3}
+.msg.err{background:rgba(244,86,107,.1);border:1px solid rgba(244,86,107,.35);color:#ffb0ba}
+.msg.info{background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.35);color:#e0c8ff}
+.foot{position:relative;z-index:2;text-align:center;color:#6f6486;font-size:12px;padding:26px 20px 40px}
+@media(max-width:640px){
+  .card{height:280px}
+  .face .gift{font-size:52px}
+  .nav{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .flake{animation:none;display:none}
+  .face .gift{animation:none}
+  .card{transition:none}
+}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="index.html"><span class="logo">TW</span><b>TRAPWORLD</b></a>
+  <nav class="nav">
+    <a href="index.html">Главная</a>
+    <a href="rules.html">Правила</a>
+    <a href="offer.html">Оферта</a>
+    <a href="ny.html">Новый год</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1>Новогодний ивент</h1>
+  <p class="lead">С 31 декабря по 1 января — выбери <b>одну</b> из трёх карточек. Внутри может оказаться сет Деда Мороза, донат Winter, Luxe, кит Winter, шары и другие призы. Выбор один на игрока.</p>
+  <div class="timer" id="timer">
+    <div class="tbox"><div class="n" id="t-d">--</div><div class="l">дней</div></div>
+    <div class="tbox"><div class="n" id="t-h">--</div><div class="l">часов</div></div>
+    <div class="tbox"><div class="n" id="t-m">--</div><div class="l">минут</div></div>
+    <div class="tbox"><div class="n" id="t-s">--</div><div class="l">секунд</div></div>
+  </div>
+  <p class="hint" id="when"></p>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="panel" id="panel">
+    <h3 id="panel-title">Приз открыт</h3>
+    <p id="panel-sub">Введи никнейм, на который выдать приз.</p>
+    <label for="nick">Никнейм в игре</label>
+    <input type="text" id="nick" maxlength="16" placeholder="Например: Steve" autocomplete="off">
+    <button class="btn" id="claim">Забрать приз</button>
+    <div class="msg" id="msg"></div>
+  </div>
+</main>
+
+<footer class="foot">TrapWorld · mc.trapworld.pw · приз выдаётся автоматически в течение минуты</footer>
+
+<script>
+const SERVER_IP = "mc.trapworld.pw";
+const API = "pay/ny_claim.php";
+
+/* призы: id должен совпадать с ny.php на сервере */
+const PRIZES = [
+  {id:"santa_set", icon:"🎅", name:"Сет Деда Мороза", desc:"Полный новогодний сет: шапка, тулуп, варежки", rare:"rare", label:"Сет"},
+  {id:"winter",     icon:"❄", name:"Донат Winter", desc:"Зимний донат-ранг навсегда", rare:"legend", label:"Донат"},
+  {id:"luxe",       icon:"👑", name:"Донат Luxe", desc:"Ранг Luxe навсегда", rare:"legend", label:"Донат"},
+  {id:"kit_winter", icon:"🎁", name:"Кит Winter", desc:"Зимний набор предметов", rare:"common", label:"Кит"},
+  {id:"balls",      icon:"🔮", name:"Шары", desc:"10 000 шаров на баланс", rare:"common", label:"Валюта"},
+  {id:"snowman",    icon:"⛄", name:"Головы снеговиков", desc:"Набор декоративных голов", rare:"common", label:"Декор"},
+  {id:"gift_box",   icon:"📦", name:"Новогодний кейс", desc:"Кейс с зимними предметами", rare:"rare", label:"Кейс"},
+  {id:"fireworks",  icon:"🎆", name:"Фейерверки", desc:"Стака фейерверков", rare:"common", label:"Декор"}
+];
+
+const els = {
+  cards: document.getElementById('cards'),
+  panel: document.getElementById('panel'),
+  panelTitle: document.getElementById('panel-title'),
+  panelSub: document.getElementById('panel-sub'),
+  nick: document.getElementById('nick'),
+  claim: document.getElementById('claim'),
+  msg: document.getElementById('msg'),
+  when: document.getElementById('when')
+};
+
+/* ---------- снежинки ---------- */
+(function snow(){
+  const box = document.getElementById('snow');
+  const count = window.innerWidth < 640 ? 28 : 60;
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('span');
+    const size = Math.random();
+    s.className = 'flake ' + (size > .85 ? 'big' : size > .45 ? '' : 'small');
+    s.textContent = ['❄','❅','❆','•'][Math.floor(Math.random()*4)];
+    s.style.left = (Math.random()*100).toFixed(2) + 'vw';
+    s.style.animationDuration = (6 + Math.random()*10).toFixed(1) + 's';
+    s.style.animationDelay = (-Math.random()*12).toFixed(1) + 's';
+    s.style.setProperty('--drift', (Math.random()*120-60).toFixed(0) + 'px');
+    s.style.fontSize = (9 + Math.random()*16).toFixed(0) + 'px';
+    box.appendChild(s);
+  }
+})();
+
+/* ---------- окно ивента ---------- */
+const YEAR = new Date().getFullYear();
+function eventWindow(){
+  const start = new Date(YEAR, 11, 31, 0, 0, 0);
+  const end = new Date(YEAR + 1, 0, 1, 23, 59, 59);
+  const now = new Date();
+  return {start, end, now, active: now >= start && now <= end, before: now < start};
+}
+function tick(){
+  const {start, end, now, active, before} = eventWindow();
+  const target = before ? start : end;
+  const diff = Math.max(0, target - now);
+  document.getElementById('t-d').textContent = Math.floor(diff/86400000);
+  document.getElementById('t-h').textContent = String(Math.floor(diff%86400000/3600000)).padStart(2,'0');
+  document.getElementById('t-m').textContent = String(Math.floor(diff%3600000/60000)).padStart(2,'0');
+  document.getElementById('t-s').textContent = String(Math.floor(diff%60000/1000)).padStart(2,'0');
+  els.when.textContent = active
+    ? 'Ивент идёт — можно выбрать карточку.'
+    : (before ? 'Карточки откроются 31 декабря в 00:00 по вашему времени.' : 'Ивент завершён. Спасибо за игру!');
+  return active;
+}
+
+/* ---------- карточки ---------- */
+function faceBack(i){
+  return `<div class="face back">
+      <span class="num">КАРТОЧКА ${i+1}</span>
+      <div class="spark"></div>
+      <div class="gift">🎁</div>
+      <div class="ttl">Открыть подарок</div>
+      <div class="sub">внутри один из призов</div>
+    </div>`;
+}
+function faceFront(prize){
+  return `<div class="face front">
+      <span class="num">ПРИЗ</span>
+      <div class="prize">${prize.icon}</div>
+      <div class="pname">${prize.name}</div>
+      <div class="pdesc">${prize.desc}</div>
+      <span class="rare ${prize.rare}">${prize.label}</span>
+    </div>`;
+}
+
+let chosen = null;
+let claimToken = null;
+
+function buildCards(active){
+  els.cards.innerHTML = '';
+  const saved = localStorage.getItem('ny_claim');
+  for (let i = 0; i < 3; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'card';
+    btn.type = 'button';
+    btn.innerHTML = faceBack(i) + `<div class="spark"></div>`;
+    btn.dataset.index = i;
+    if (!active || saved) btn.classList.add('locked');
+    btn.addEventListener('click', () => onPick(btn, i));
+    els.cards.appendChild(btn);
+  }
+  if (saved) {
+    const data = safeJson(saved);
+    if (data && data.card != null && data.prize) {
+      const card = els.cards.querySelector(`.card[data-index="${data.card}"]`);
+      if (card) {
+        card.innerHTML = faceBack(data.card) + faceFront(data.prize) + `<div class="spark"></div>`;
+        card.classList.add('opened', 'locked');
+        showPanel(data.prize, true);
+      }
+    }
+  }
+}
+
+async function onPick(btn, index){
+  if (chosen) return;
+  if (btn.classList.contains('locked')) return;
+  if (!tick()) return;
+  btn.classList.add('locked');
+  document.querySelectorAll('.card').forEach(c => c.classList.add('locked'));
+  chosen = index;
+
+  const {prize} = await fetchPrize(index);
+  btn.innerHTML = faceBack(index) + faceFront(prize) + `<div class="spark"></div>`;
+  btn.classList.add('reveal', 'revealed');
+  btn.querySelector('.spark').addEventListener('animationend', () => btn.classList.remove('reveal'));
+  localStorage.setItem('ny_claim', JSON.stringify({card: index, prize}));
+  showPanel(prize, false);
+}
+
+/* приз определяет сервер; локальный показ — заглушка до ответа */
+async function fetchPrize(index){
+  try {
+    const r = await fetch(API + '?action=preview&card=' + index, {cache:'no-store'});
+    const d = await r.json();
+    if (d && d.ok && d.prize) {
+      claimToken = d.token || null;
+      return {prize: PRIZES.find(p => p.id === d.prize.id) || d.prize};
+    }
+  } catch (e) {}
+  const pool = [PRIZES[0], PRIZES[1], PRIZES[2], PRIZES[3], PRIZES[4], PRIZES[5], PRIZES[6], PRIZES[7]];
+  return {prize: pool[Math.floor(Math.random()*pool.length)]};
+}
+
+function showPanel(prize, alreadyClaimed){
+  els.panel.classList.add('on');
+  els.panelTitle.textContent = alreadyClaimed ? 'Вы уже забрали приз' : 'Приз: ' + prize.name;
+  els.panelSub.textContent = alreadyClaimed
+    ? 'На этот аккаунт выбор уже сделан — приз выдаётся в игре.'
+    : 'Введи никнейм, на который выдать приз.';
+  if (alreadyClaimed) {
+    els.claim.disabled = true;
+    els.nick.disabled = true;
+    setMsg('info', 'Ваш выбор сохранён. Если приз не пришёл — напишите администрации.');
+  }
+  els.panel.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function setMsg(kind, text){
+  els.msg.className = 'msg on ' + kind;
+  els.msg.textContent = text;
+}
+function safeJson(s){ try { return JSON.parse(s); } catch (e) { return null; } }
+
+/* ---------- проверка онлайна ---------- */
+async function checkOnline(nick){
+  try {
+    const r = await fetch('https://api.mcsrvstat.us/3/' + SERVER_IP, {cache:'no-store'});
+    const d = await r.json();
+    if (!d || !d.online) return {online:false, reason:'offline'};
+    const list = (d.players && d.players.list) || [];
+    const names = list.map(n => String(n).toLowerCase());
+    return {online: names.includes(nick.toLowerCase()), list: names, playersOnline: (d.players && d.players.online) || 0};
+  } catch (e) {
+    return {online:null, reason:'api'};
+  }
+}
+
+/* ---------- отправка заявки ---------- */
+els.claim.addEventListener('click', async () => {
+  const nick = els.nick.value.trim().replace(/[^A-Za-z0-9_]/g, '');
+  if (nick.length < 3 || nick.length > 16) {
+    setMsg('err', 'Никнейм: 3–16 символов, латиница, цифры и подчёркивание.');
+    return;
+  }
+  const saved = safeJson(localStorage.getItem('ny_claim') || 'null');
+  if (!saved || saved.card == null) { setMsg('err', 'Сначала выберите карточку.'); return; }
+
+  els.claim.disabled = true;
+  setMsg('info', 'Проверяю, есть ли игрок на сервере…');
+
+  const state = await checkOnline(nick);
+  if (state.online === false) {
+    els.claim.disabled = false;
+    setMsg('err', 'Игрока нету на сервере — зайдите в игру и попробуйте снова. Ваш выбор сохранён.');
+    return;
+  }
+  if (state.online === null) {
+    setMsg('info', 'Не удалось проверить онлайна — всё равно отправляю заявку.');
+  }
+
+  try {
+    const r = await fetch(API, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({nick, card: saved.card, token: claimToken})
+    });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || 'Ошибка сервера');
+    localStorage.setItem('ny_claim', JSON.stringify({card: saved.card, prize: d.prize || saved.prize, nick}));
+    claimToken = null;
+    setMsg('ok', 'Готово! Приз «' + ((d.prize && d.prize.name) || saved.prize.name) + '» выдан на ' + nick + '. Проверьте в игре через минуту.');
+    els.nick.disabled = true;
+    loadPrizeSaved(d.prize || saved.prize);
+  } catch (e) {
+    els.claim.disabled = false;
+    setMsg('err', 'Не удалось выдать: ' + e.message + '. Напишите администрации.');
+  }
+});
+
+function loadPrizeSaved(prize){
+  document.querySelectorAll('.card').forEach(c => c.classList.add('locked'));
+}
+
+/* ---------- старт ---------- */
+(function init(){
+  const active = tick();
+  buildCards(active);
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
